@@ -24,6 +24,10 @@ class Book(BaseModel):
     author: str
     available: bool = True
 
+@app.get("/")
+def root():
+    return {"status": "ok"}
+
 @app.get("/api/v1/books")
 def get_all_books():
     return [
